@@ -18,17 +18,12 @@ Use Category Weights to set how often each texture appears. Fine Dust Cleanup fa
 
 ## Install on Windows
 
-1. Download and extract the [Windows x64 ZIP](https://github.com/EliasAndreArchive/Davinci-Dust/releases/latest). It contains the plug-in and texture builder.
-2. Get the [free CinePacks Film FX sample](https://cinepacks.store/products/free-film-fx). Find `LightBlack008.mov` in the Dirty Film FX sample folder. Install [Python 3](https://www.python.org/downloads/) and [FFmpeg](https://ffmpeg.org/download.html), and make both available on PATH.
-3. Open PowerShell in the extracted ZIP folder. Run this command with the actual path to the MOV.
+1. Download and extract the [Windows setup ZIP](https://github.com/EliasAndreArchive/Davinci-Dust/releases/download/v1.2.0/LightBlack-Dust-Shuffle-v1.2.0-Windows-Setup.zip).
+2. Get the [free CinePacks Film FX sample](https://cinepacks.store/products/free-film-fx). Find `LightBlack008.mov` in the Dirty Film FX folder. Install [Python 3](https://www.python.org/downloads/) and [FFmpeg](https://ffmpeg.org/download.html), with both available on PATH.
+3. Double-click **Setup-LightBlack.bat**, choose the original `LightBlack008.mov`, and wait for Setup to select the finished bundle in File Explorer.
+4. Quit Resolve. Copy the whole `LightBlackDustShuffle.ofx.bundle` folder into `C:\Program Files\Common Files\OFX\Plugins`. Restart Resolve and look for **LightBlack Dust Shuffle** under **Effects Library → Open FX**. Adjust it in **Inspector → Effects**.
 
-   ~~~powershell
-   .\Build-Textures.ps1 -Clip 'C:\path\to\LightBlack008.mov'
-   ~~~
-
-   The script creates the textures on your computer. The finished bundle takes about 1.1 GB. For the optional browser preview, run `python -m pip install numpy`, then add `-Preview` to the build command. Open the HTML file from the `outputs` folder.
-4. Quit Resolve. Copy the whole `LightBlackDustShuffle.ofx.bundle` folder into `C:\Program Files\Common Files\OFX\Plugins`. Restart Resolve.
-5. On the **Edit** page, open **Effects Library → Open FX**, search for **LightBlack Dust Shuffle**, and drag it onto a clip. Adjust it under **Inspector → Effects**. Try **Fine Dust Cleanup** at **0.65** to start.
+For the optional HTML preview, install NumPy with `python -m pip install numpy`. From PowerShell in the extracted ZIP folder, run `.\Build-Textures.ps1 -Clip 'C:\path\to\LightBlack008.mov' -Preview` and open the HTML file from `outputs`.
 
 ## How the textures work
 
