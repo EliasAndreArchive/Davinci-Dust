@@ -2,6 +2,10 @@
 
 A Windows x64 OpenFX effect for DaVinci Resolve. Shuffle 132 film textures with seeded quarter turns, category weights, color or luma, inversion, and gain. Fine Dust Cleanup fades isolated specks while favoring longer scratches and broader marks. The companion HTML preview has an A/B split and diagnostic layers for source texture, raw marks, targeted dust, protected marks, and cleaned marks.
 
+## Example
+
+![Film-textured still of sunlit trees with visible brush streaks](docs/lightblack-dust-shuffle-example.png)
+
 ## Install
 
 1. Download the Windows ZIP from [Releases](https://github.com/EliasAndreArchive/Davinci-Dust/releases) and extract it.
