@@ -16,18 +16,23 @@ Use Category Weights to set how often each texture appears. Fine Dust Cleanup fa
 
 ![LightBlack Dust Shuffle controls in the Resolve Inspector, including category weights, Fine Dust Cleanup, texture color, and shuffle settings](docs/lightblack-dust-shuffle-settings.png)
 
-## Install
+## Install on Windows
 
-1. Clone the repository and build the OFX using [Build from source](#build-from-source).
-2. Get LightBlack008.mov from the Dirty Film FX folder in the [free CinePacks Film FX sample](https://cinepacks.store/products/free-film-fx). Install FFmpeg and Python 3 and make both available on PATH. The optional HTML preview also requires NumPy.
-3. In PowerShell, run the following from the repository root. Add -Preview to generate the standalone HTML as well.
+1. Download and extract the [Windows x64 ZIP](https://github.com/EliasAndreArchive/Davinci-Dust/releases/latest). It contains the plug-in and texture builder.
+2. Get the [free CinePacks Film FX sample](https://cinepacks.store/products/free-film-fx). Find `LightBlack008.mov` in the Dirty Film FX sample folder. Install [Python 3](https://www.python.org/downloads/) and [FFmpeg](https://ffmpeg.org/download.html), and make both available on PATH.
+3. Open PowerShell in the extracted ZIP folder. Run this command with the actual path to the MOV.
 
    ~~~powershell
    .\Build-Textures.ps1 -Clip 'C:\path\to\LightBlack008.mov'
    ~~~
 
-4. Quit Resolve. Copy the complete LightBlackDustShuffle.ofx.bundle directory into C:\Program Files\Common Files\OFX\Plugins. Restart Resolve and look for **LightBlack Dust Shuffle** under **Effects Library → Open FX**.
-5. In **Inspector → Effects**, start with **Fine Dust Cleanup** at 0.65. Category weights set how often each type appears. Zero excludes a category. Gain and Mix set the strength of the marks.
+   The script creates the textures on your computer. The finished bundle takes about 1.1 GB. For the optional browser preview, run `python -m pip install numpy`, then add `-Preview` to the build command. Open the HTML file from the `outputs` folder.
+4. Quit Resolve. Copy the whole `LightBlackDustShuffle.ofx.bundle` folder into `C:\Program Files\Common Files\OFX\Plugins`. Restart Resolve.
+5. On the **Edit** page, open **Effects Library → Open FX**, search for **LightBlack Dust Shuffle**, and drag it onto a clip. Adjust it under **Inspector → Effects**. Try **Fine Dust Cleanup** at **0.65** to start.
+
+## How the textures work
+
+The release contains no CinePacks footage or extracted textures. The plug-in ships with category labels for the 132 original frame numbers. The builder uses your copy of the exact sample MOV to extract the frames in their original order, crop the sprocket holes, and make the cleanup masks locally. Use the original clip as downloaded so the frame labels line up.
 
 ## Build from source
 
