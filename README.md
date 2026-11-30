@@ -1,6 +1,20 @@
+> **PLEASE READ [INSTALL](#install-on-windows) BEFORE DOWNLOADING.** You'll need to download the free CinePacks sample yourself for the plug-in to work.
+
 # LightBlack Dust Shuffle
 
-A Windows x64 OpenFX effect for DaVinci Resolve. Shuffle 132 film textures with seeded quarter turns, category weights, color or luma, inversion, and gain. Fine Dust Cleanup fades isolated specks while favoring longer scratches and broader marks. The companion HTML preview has an A/B split and diagnostic layers for source texture, raw marks, targeted dust, protected marks, and cleaned marks.
+A small, free OFX plug-in for DaVinci Resolve that adds 8mm-style dust, specks, scratches, and stains to your footage. It shuffles 132 real film frames, grouped by the size and appearance of their marks, so you can choose how often each kind shows up.
+
+The plug-in is completely free. The source video is licensed and comes separately from CinePacks. The download and the steps below show you where to get the clip and how to set it up.
+
+## Install on Windows
+
+1. **Get the plug-in.** Download and extract the [offline setup ZIP](https://github.com/EliasAndreArchive/Davinci-Dust/releases/download/v1.2.0/LightBlack-Dust-Shuffle-v1.2.0-Offline-Setup.zip).
+2. **Get the film clip.** Download the [free CinePacks Film FX sample](https://cinepacks.store/products/free-film-fx), unzip it, and look in the **Dirty Film FX** folder for **LightBlack008.mov**. Use that file as downloaded.
+3. **Run Setup.** Double-click **Setup-Offline.bat** in the extracted plug-in folder and choose **LightBlack008.mov**. Wait for File Explorer to open with the finished **LightBlackDustShuffle.ofx.bundle** folder selected. The setup runs locally and uses the decoder that comes with Resolve.
+4. **Copy the bundle into Resolve's plug-in folder.** Quit Resolve, then copy the entire **LightBlackDustShuffle.ofx.bundle** folder into **C:\Program Files\Common Files\OFX\Plugins**. Create the **Plugins** folder if it’s missing.
+5. **Add it to a clip.** Restart Resolve. On the **Edit** page, open **Effects Library → Open FX**, search for **LightBlack Dust Shuffle**, and drag it onto a clip. Open **Inspector → Effects** to adjust it.
+
+The offline setup was tested on Windows x64 with Resolve 21. If Setup says your Resolve decoder is incompatible, use the [standard setup ZIP](https://github.com/EliasAndreArchive/Davinci-Dust/releases/download/v1.2.0/LightBlack-Dust-Shuffle-v1.2.0-Windows-Setup.zip). That version needs Python 3 and FFmpeg on PATH.
 
 ## Example
 
@@ -12,34 +26,23 @@ A Windows x64 OpenFX effect for DaVinci Resolve. Shuffle 132 film textures with 
 
 ## Resolve Inspector
 
-Use Category Weights to set how often each texture appears. Fine Dust Cleanup fades small specks, and Gain and Mix control how visible the marks are.
+Use **Category Weights** to dial in your mix of marks. Set a category to zero to leave it out. Try **Fine Dust Cleanup** around **0.65** if the fine specks feel too busy. Use **Mix** to blend the whole effect back into the shot.
 
 ![LightBlack Dust Shuffle controls in the Resolve Inspector, including category weights, Fine Dust Cleanup, texture color, and shuffle settings](docs/lightblack-dust-shuffle-settings.png)
 
-## Install on Windows
+## Why do I need the original MOV?
 
-1. Download and extract the [offline setup ZIP](https://github.com/EliasAndreArchive/Davinci-Dust/releases/download/v1.2.0/LightBlack-Dust-Shuffle-v1.2.0-Offline-Setup.zip).
-2. Get the [free CinePacks Film FX sample](https://cinepacks.store/products/free-film-fx). Find `LightBlack008.mov` in the Dirty Film FX folder.
-3. Double-click **Setup-Offline.bat**, choose the original MOV, and wait for Setup to select the finished bundle in File Explorer. Setup uses the decoder already installed with Resolve.
-4. Quit Resolve. Copy the whole `LightBlackDustShuffle.ofx.bundle` folder into `C:\Program Files\Common Files\OFX\Plugins`. Restart Resolve and look for **LightBlack Dust Shuffle** under **Effects Library → Open FX**.
-
-Offline setup requires Windows x64 and a Resolve installation with the compatible decoder files. It was tested with Resolve 21. If Setup reports incompatible decoder files, use the [standard setup ZIP](https://github.com/EliasAndreArchive/Davinci-Dust/releases/download/v1.2.0/LightBlack-Dust-Shuffle-v1.2.0-Windows-Setup.zip) with Python 3 and FFmpeg on PATH. The standard ZIP can also generate the optional HTML preview with `-Preview` and NumPy.
-
-## How the textures work
-
-The release contains no CinePacks footage or extracted textures. The plug-in ships with category labels for the 132 original frame numbers. The builder uses your copy of the exact sample MOV to extract the frames in their original order, crop the sprocket holes, and make the cleanup masks locally. Use the original clip as downloaded so the frame labels line up.
+The plug-in stores a category label for each of the 132 frame numbers. Setup reads your copy of the clip in its original order, crops out the sprocket holes, and builds the cleanup masks on your computer. An edited or reordered copy can put those labels on the wrong frames. The release includes the plug-in and builder. [CinePacks sample terms](https://cinepacks.store/products/free-film-fx)
 
 ## Build from source
 
-Install Visual Studio Build Tools with the C++ desktop workload and Blackmagic’s OpenFX developer SDK. Open the **x64 Native Tools Command Prompt for Visual Studio** in the repository root.
+Install Visual Studio Build Tools with the C++ desktop workload and Blackmagic’s OpenFX developer SDK. Open the **x64 Native Tools Command Prompt for Visual Studio** in the repository folder and run:
 
 ~~~bat
 src\dust\ofx\build.cmd
 powershell -File Build-Textures.ps1 -Clip "C:\path\to\LightBlack008.mov" -Preview
 ~~~
 
-The effect is built under src/dust/ofx/build. The texture builder populates the bundle’s Contents/Resources directory. With -Preview, it also writes a standalone HTML file under outputs. The finished bundle takes about 1.1 GB. It supports OpenCL and a multithreaded CPU path.
+The source build uses Python 3 and FFmpeg. The optional **-Preview** flag also requires NumPy and creates a standalone HTML tester in **outputs**. You can compare the effect before and after cleanup and inspect what the mask removes. The built OFX bundle lives under **src/dust/ofx/build** and takes about **1.1 GB** with textures.
 
-## Texture credit
-
-The source footage comes from CinePacks. The movie and generated texture assets are built locally from your own copy under [CinePacks’ terms](https://cinepacks.store/pages/faqs). Third-party OpenFX notices are in [THIRD-PARTY.txt](THIRD-PARTY.txt).
+[Third-party OpenFX notices](THIRD-PARTY.txt)
