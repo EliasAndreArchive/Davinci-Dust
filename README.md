@@ -6,6 +6,10 @@ A Windows x64 OpenFX effect for DaVinci Resolve. Shuffle 132 film textures with 
 
 ![Film-textured still of sunlit trees with visible brush streaks](docs/lightblack-dust-shuffle-example.png)
 
+### Animated example
+
+![Looping example of film-textured footage looking up through sunlit trees](docs/lightblack-dust-shuffle-animation.gif)
+
 ## Resolve Inspector
 
 Use Category Weights to set how often each texture appears. Fine Dust Cleanup fades small specks, and Gain and Mix control how visible the marks are.
