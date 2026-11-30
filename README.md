@@ -22,13 +22,16 @@ The offline setup was tested on Windows x64 with Resolve 21. If Setup says your 
 
 ### Animated example
 
-![Looping example of film-textured footage looking up through sunlit trees](docs/lightblack-dust-shuffle-animation.gif)
+<table>
+  <tr>
+    <td width="64%" align="center" valign="middle"><img src="docs/lightblack-dust-shuffle-animation.gif" width="540" alt="Looping film-textured footage looking up through sunlit trees"></td>
+    <td width="36%" align="center" valign="middle"><img src="docs/lightblack-dust-shuffle-settings.png" width="290" alt="LightBlack Dust Shuffle controls in the Resolve Inspector"></td>
+  </tr>
+</table>
 
 ## Resolve Inspector
 
 Use **Category Weights** to dial in your mix of marks. Set a category to zero to leave it out. Try **Fine Dust Cleanup** around **0.65** if the fine specks feel too busy. Use **Mix** to blend the whole effect back into the shot.
-
-![LightBlack Dust Shuffle controls in the Resolve Inspector, including category weights, Fine Dust Cleanup, texture color, and shuffle settings](docs/lightblack-dust-shuffle-settings.png)
 
 ## Why do I need the original MOV?
 
