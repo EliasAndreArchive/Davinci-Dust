@@ -1,0 +1,8 @@
+@echo off
+setlocal
+set "DUST_SETUP_ROOT=%~dp0"
+set "DUST_SETUP_CLIP=%~1"
+powershell.exe -NoLogo -NoProfile -STA -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop'; try { if (-not (Get-Command ffmpeg -ErrorAction SilentlyContinue)) { throw 'FFmpeg is missing from PATH. Get it at https://ffmpeg.org/download.html and run Setup again.' }; if (-not (Get-Command python -ErrorAction SilentlyContinue)) { throw 'Python is missing from PATH. Get it at https://www.python.org/downloads/ and select Add Python to PATH.' }; & python -c 'import sys; sys.exit(sys.version_info.major != 3)'; if ($LASTEXITCODE -ne 0) { throw 'Python 3 must be available as python.' }; $clip=$env:DUST_SETUP_CLIP; if (-not $clip) { Add-Type -AssemblyName System.Windows.Forms; $picker=New-Object Windows.Forms.OpenFileDialog; $picker.Title='Select the original LightBlack008.mov from the CinePacks sample'; $picker.Filter='QuickTime movies (*.mov)|*.mov'; if ($picker.ShowDialog() -ne 'OK') { Write-Host 'Setup cancelled.'; exit 0 }; $clip=$picker.FileName; $picker.Dispose() }; & (Join-Path $env:DUST_SETUP_ROOT 'Build-Textures.ps1') -Clip $clip; $bundle=Join-Path $env:DUST_SETUP_ROOT 'LightBlackDustShuffle.ofx.bundle'; Write-Host ''; Write-Host 'Setup complete. Quit Resolve and copy the entire selected bundle into:'; Write-Host 'C:\Program Files\Common Files\OFX\Plugins'; if (-not $env:DUST_SETUP_CLIP) { & explorer.exe ('/select,' + [char]34 + $bundle + [char]34) } } catch { Write-Host $_.Exception.Message; exit 1 }"
+set "DUST_SETUP_STATUS=%ERRORLEVEL%"
+if not defined DUST_SETUP_CLIP pause
+exit /b %DUST_SETUP_STATUS%
