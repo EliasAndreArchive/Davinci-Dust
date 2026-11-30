@@ -24,8 +24,8 @@ The offline setup was tested on Windows x64 with Resolve 21. If Setup says your 
 
 <table>
   <tr>
-    <td width="64%" align="center" valign="middle"><img src="docs/lightblack-dust-shuffle-animation.gif" width="540" alt="Looping film-textured footage looking up through sunlit trees"></td>
-    <td width="36%" align="center" valign="middle"><img src="docs/lightblack-dust-shuffle-settings.png" width="290" alt="LightBlack Dust Shuffle controls in the Resolve Inspector"></td>
+    <td width="59%" align="center" valign="middle"><img src="docs/lightblack-dust-shuffle-animation.gif" width="467" height="350" alt="Looping film-textured footage looking up through sunlit trees"></td>
+    <td width="41%" align="center" valign="middle"><img src="docs/lightblack-dust-shuffle-settings.png" width="323" height="350" alt="LightBlack Dust Shuffle controls in the Resolve Inspector"></td>
   </tr>
 </table>
 
