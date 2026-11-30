@@ -6,6 +6,12 @@ A Windows x64 OpenFX effect for DaVinci Resolve. Shuffle 132 film textures with 
 
 ![Film-textured still of sunlit trees with visible brush streaks](docs/lightblack-dust-shuffle-example.png)
 
+## Resolve Inspector
+
+Use Category Weights to set how often each texture appears. Fine Dust Cleanup fades small specks, and Gain and Mix control how visible the marks are.
+
+![LightBlack Dust Shuffle controls in the Resolve Inspector, including category weights, Fine Dust Cleanup, texture color, and shuffle settings](docs/lightblack-dust-shuffle-settings.png)
+
 ## Install
 
 1. Download the Windows ZIP from [Releases](https://github.com/EliasAndreArchive/Davinci-Dust/releases) and extract it.
