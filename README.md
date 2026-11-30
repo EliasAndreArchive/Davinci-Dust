@@ -18,12 +18,12 @@ Use Category Weights to set how often each texture appears. Fine Dust Cleanup fa
 
 ## Install on Windows
 
-1. Download and extract the [Windows setup ZIP](https://github.com/EliasAndreArchive/Davinci-Dust/releases/download/v1.2.0/LightBlack-Dust-Shuffle-v1.2.0-Windows-Setup.zip).
-2. Get the [free CinePacks Film FX sample](https://cinepacks.store/products/free-film-fx). Find `LightBlack008.mov` in the Dirty Film FX folder. Install [Python 3](https://www.python.org/downloads/) and [FFmpeg](https://ffmpeg.org/download.html), with both available on PATH.
-3. Double-click **Setup-LightBlack.bat**, choose the original `LightBlack008.mov`, and wait for Setup to select the finished bundle in File Explorer.
-4. Quit Resolve. Copy the whole `LightBlackDustShuffle.ofx.bundle` folder into `C:\Program Files\Common Files\OFX\Plugins`. Restart Resolve and look for **LightBlack Dust Shuffle** under **Effects Library → Open FX**. Adjust it in **Inspector → Effects**.
+1. Download and extract the [offline setup ZIP](https://github.com/EliasAndreArchive/Davinci-Dust/releases/download/v1.2.0/LightBlack-Dust-Shuffle-v1.2.0-Offline-Setup.zip).
+2. Get the [free CinePacks Film FX sample](https://cinepacks.store/products/free-film-fx). Find `LightBlack008.mov` in the Dirty Film FX folder.
+3. Double-click **Setup-Offline.bat**, choose the original MOV, and wait for Setup to select the finished bundle in File Explorer. Setup uses the decoder already installed with Resolve.
+4. Quit Resolve. Copy the whole `LightBlackDustShuffle.ofx.bundle` folder into `C:\Program Files\Common Files\OFX\Plugins`. Restart Resolve and look for **LightBlack Dust Shuffle** under **Effects Library → Open FX**.
 
-For the optional HTML preview, install NumPy with `python -m pip install numpy`. From PowerShell in the extracted ZIP folder, run `.\Build-Textures.ps1 -Clip 'C:\path\to\LightBlack008.mov' -Preview` and open the HTML file from `outputs`.
+Offline setup requires Windows x64 and a Resolve installation with the compatible decoder files. It was tested with Resolve 21. If Setup reports incompatible decoder files, use the [standard setup ZIP](https://github.com/EliasAndreArchive/Davinci-Dust/releases/download/v1.2.0/LightBlack-Dust-Shuffle-v1.2.0-Windows-Setup.zip) with Python 3 and FFmpeg on PATH. The standard ZIP can also generate the optional HTML preview with `-Preview` and NumPy.
 
 ## How the textures work
 
