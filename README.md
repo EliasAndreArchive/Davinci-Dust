@@ -18,9 +18,9 @@ Use Category Weights to set how often each texture appears. Fine Dust Cleanup fa
 
 ## Install
 
-1. Download the Windows ZIP from [Releases](https://github.com/EliasAndreArchive/Davinci-Dust/releases) and extract it.
+1. Clone the repository and build the OFX using [Build from source](#build-from-source).
 2. Get LightBlack008.mov from the Dirty Film FX folder in the [free CinePacks Film FX sample](https://cinepacks.store/products/free-film-fx). Install FFmpeg and Python 3 and make both available on PATH. The optional HTML preview also requires NumPy.
-3. In PowerShell, run the following from the extracted release folder. Add -Preview to generate the standalone HTML as well.
+3. In PowerShell, run the following from the repository root. Add -Preview to generate the standalone HTML as well.
 
    ~~~powershell
    .\Build-Textures.ps1 -Clip 'C:\path\to\LightBlack008.mov'
