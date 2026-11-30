@@ -1,0 +1,14 @@
+__pycache__/
+*.obj
+*.exe
+*.dll
+*.ofx
+*.rgbpack
+*.zip
+/src/dust/ofx/assets/
+/src/dust/ofx/build/
+/src/dust/ofx/generated.hpp
+/src/dust/ofx/categories.hpp
+/src/dust/ofx/preview_data.json
+/src/dust/ofx/cleanup_metrics.csv
+/outputs/

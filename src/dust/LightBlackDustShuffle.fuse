@@ -1,0 +1,432 @@
+FuRegisterClass("LightBlackDustShuffle", CT_Tool, {
+    REGS_Name = "LightBlack Dust Shuffle",
+    REGS_Category = "Fuses\\Film",
+    REGS_OpIconString = "LDS",
+    REGS_OpDescription = "Shuffled, quarter-turned LightBlack film texture",
+    REG_TimeVariant = true,
+    REG_OpNoMask = false,
+    REG_NoBlendCtrls = true,
+    REG_NoObjMatCtrls = true,
+    REG_NoMotionBlurCtrls = true,
+    REG_NoPreCalcProcess = true,
+    REG_Version = 1,
+})
+
+local controls = {
+    { "ColorMode", "Texture Color", 0, { "Luma Only", "Color" } },
+    { "Invert", "Invert", 0, "check" },
+    { "Brightness", "Brightness", 0, -2, 2 },
+    { "Gain", "Gain", 1, 0, 4 },
+    { "Mix", "Mix", 0.80, 0, 1 },
+    { "CleanBase", "Clean Base", 0.012, 0, 0.18 },
+    { "Seed", "Seed", 33, 1, 9999, true },
+    { "Rotate", "Random Quarter Turns", 1, "check" },
+    { "HoldFrames", "Hold Frames", 1, 1, 16, true },
+    { "Fit", "Square Scaling", 0, { "Cover Frame", "Fit Entire Square" } },
+}
+
+local referenceByFrame = {
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90196, 0.92157, 0.96863 },
+    { 0.90196, 0.92157, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90196, 0.92549, 0.96863 },
+    { 0.90196, 0.92157, 0.96863 },
+    { 0.89804, 0.91373, 0.96471 },
+    { 0.90196, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90196, 0.92157, 0.96863 },
+    { 0.90196, 0.92157, 0.96863 },
+    { 0.88235, 0.90196, 0.95686 },
+    { 0.89412, 0.90980, 0.96471 },
+    { 0.89804, 0.92157, 0.96863 },
+    { 0.90196, 0.92157, 0.96863 },
+    { 0.90196, 0.92157, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.87843, 0.90196, 0.95686 },
+    { 0.90196, 0.92157, 0.96863 },
+    { 0.90196, 0.92157, 0.96863 },
+    { 0.90196, 0.92157, 0.96863 },
+    { 0.90196, 0.92157, 0.96863 },
+    { 0.90196, 0.92157, 0.96863 },
+    { 0.90196, 0.92157, 0.96863 },
+    { 0.90196, 0.92157, 0.96863 },
+    { 0.90196, 0.92157, 0.96863 },
+    { 0.90196, 0.92157, 0.96863 },
+    { 0.89412, 0.90980, 0.96078 },
+    { 0.89804, 0.92157, 0.96863 },
+    { 0.90196, 0.92157, 0.96863 },
+    { 0.90196, 0.92549, 0.96863 },
+    { 0.90196, 0.92549, 0.96863 },
+    { 0.90196, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90196, 0.92157, 0.96863 },
+    { 0.90196, 0.92157, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90196, 0.92235, 0.96863 },
+    { 0.90196, 0.92157, 0.96863 },
+    { 0.90196, 0.92157, 0.96863 },
+    { 0.90196, 0.92157, 0.96863 },
+    { 0.90196, 0.92157, 0.96863 },
+    { 0.89412, 0.90980, 0.96078 },
+    { 0.89412, 0.90980, 0.96078 },
+    { 0.90196, 0.92549, 0.96863 },
+    { 0.90196, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90196, 0.92157, 0.96863 },
+    { 0.90196, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90196, 0.92157, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90196, 0.92157, 0.96863 },
+    { 0.90196, 0.92157, 0.96863 },
+    { 0.90196, 0.92157, 0.96863 },
+    { 0.90196, 0.92157, 0.96863 },
+    { 0.90196, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90980, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90196, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+    { 0.90588, 0.92549, 0.96863 },
+}
+local frameCount = #referenceByFrame
+
+local parameterBlock = [[
+    int width;
+    int height;
+    int originX;
+    int originY;
+    int frameWidth;
+    int frameHeight;
+    int textureWidth;
+    int textureHeight;
+    int rotation;
+    int color;
+    int invert;
+    float fitX;
+    float fitY;
+    float gain;
+    float mix;
+    float floorLevel;
+    float exponent;
+    float referenceR;
+    float referenceG;
+    float referenceB;
+]]
+
+local kernelSource = [[
+__DEVICE__ float unit(float x)
+{
+    return _fminf(_fmaxf(x, 0.0f), 1.0f);
+}
+
+__DEVICE__ float4 sampleTexture(__TEXTURE2D__ tex, float u, float v, int width, int height)
+{
+    float px = _fminf(_fmaxf(u * width - 0.5f, 0.0f), width - 1.0f);
+    float py = _fminf(_fmaxf(v * height - 0.5f, 0.0f), height - 1.0f);
+    int x0 = (int)px;
+    int y0 = (int)py;
+    int x1 = (int)_fminf(x0 + 1.0f, width - 1.0f);
+    int y1 = (int)_fminf(y0 + 1.0f, height - 1.0f);
+    float fx = px - x0;
+    float fy = py - y0;
+    float4 a = _tex2DVec4(tex, x0, y0);
+    float4 b = _tex2DVec4(tex, x1, y0);
+    float4 c = _tex2DVec4(tex, x0, y1);
+    float4 d = _tex2DVec4(tex, x1, y1);
+    return (a + (b - a) * fx) * (1.0f - fy) + (c + (d - c) * fx) * fy;
+}
+
+__DEVICE__ float density(float raw, float threshold, float exponent)
+{
+    float amount = unit((raw - threshold) / (1.0f - threshold));
+    if (amount > 0.0f && exponent != 1.0f)
+        amount = _powf(amount, exponent);
+    return amount;
+}
+
+__DEVICE__ float composite(float value, float alpha, float strength, int invert)
+{
+    if (value < 0.0f)
+        return value;
+    if (invert)
+        return value + strength * _fmaxf(alpha - value, 0.0f);
+    return value * (1.0f - strength);
+}
+
+__KERNEL__ void LightBlackDustKernel(__CONSTANTREF__ LightBlackDustParams *p,
+    __TEXTURE2D__ src, __TEXTURE2D__ dust, __TEXTURE2D_WRITE__ dst)
+{
+    DEFINE_KERNEL_ITERATORS_XY(x, y)
+    if (x >= p->width || y >= p->height)
+        return;
+
+    float4 image = _tex2DVec4(src, x, y);
+    float u = (x + p->originX + 0.5f) / p->frameWidth;
+    float v = (y + p->originY + 0.5f) / p->frameHeight;
+    float su = (u - 0.5f) / p->fitX + 0.5f;
+    float sv = (v - 0.5f) / p->fitY + 0.5f;
+    if (image.w <= 0.0f || su < 0.0f || su > 1.0f || sv < 0.0f || sv > 1.0f)
+    {
+        _tex2DVec4Write(dst, x, y, image);
+        return;
+    }
+
+    float sampleU = su;
+    float sampleV = sv;
+    if (p->rotation == 1)
+    {
+        sampleU = 1.0f - sv;
+        sampleV = su;
+    }
+    else if (p->rotation == 2)
+    {
+        sampleU = 1.0f - su;
+        sampleV = 1.0f - sv;
+    }
+    else if (p->rotation == 3)
+    {
+        sampleU = sv;
+        sampleV = 1.0f - su;
+    }
+
+    float4 texture = sampleTexture(dust, sampleU, sampleV, p->textureWidth, p->textureHeight);
+    float r = 1.0f - texture.x / p->referenceR;
+    float g = 1.0f - texture.y / p->referenceG;
+    float b = 1.0f - texture.z / p->referenceB;
+    if (!p->color)
+    {
+        float luma = 0.2126f * r + 0.7152f * g + 0.0722f * b;
+        r = luma;
+        g = luma;
+        b = luma;
+    }
+    r = unit(density(r, p->floorLevel, p->exponent) * p->gain) * p->mix;
+    g = unit(density(g, p->floorLevel, p->exponent) * p->gain) * p->mix;
+    b = unit(density(b, p->floorLevel, p->exponent) * p->gain) * p->mix;
+
+    image.x = composite(image.x, image.w, r, p->invert);
+    image.y = composite(image.y, image.w, g, p->invert);
+    image.z = composite(image.z, image.w, b, p->invert);
+    _tex2DVec4Write(dst, x, y, image);
+}
+]]
+
+function Create()
+    InImage = self:AddInput("Input", "Input", { LINKID_DataType = "Image", LINK_Main = 1 })
+    InDust = self:AddInput("LightBlack Frames", "DustInput", {
+        LINKID_DataType = "Image", LINK_Main = 2,
+        INP_Required = false, INP_SendRequest = false, INP_AcceptsDoD = false,
+    })
+    OutImage = self:AddOutput("Output", "Output", { LINKID_DataType = "Image", LINK_Main = 1 })
+
+    InControl = {}
+    for _, control in ipairs(controls) do
+        local key, name, default, low, high, integer = unpack(control)
+        local attrs = { LINKID_DataType = "Number", INP_Default = default }
+        if type(low) == "table" then
+            attrs.INPID_InputControl = "ComboControl"
+            attrs.INP_Integer = true
+            for _, option in ipairs(low) do
+                attrs[#attrs + 1] = { CCS_AddString = option }
+            end
+        elseif low == "check" then
+            attrs.INPID_InputControl = "CheckboxControl"
+            attrs.INP_Integer = true
+        else
+            attrs.INPID_InputControl = "SliderControl"
+            attrs.INP_Integer = integer or false
+            attrs.INP_MinScale = low
+            attrs.INP_MaxScale = high
+            attrs.INP_MinAllowed = low
+            attrs.INP_MaxAllowed = high
+        end
+        InControl[key] = self:AddInput(name, key, attrs)
+    end
+end
+
+-- All arithmetic stays in Lua's exact integer range. The sequence is a pure
+-- function of seed and time so seeking and out-of-order renders agree.
+local modulus = 2147483647
+local function initial(seed, cycle, salt)
+    local state = 1 + (seed * 104729 + (cycle % (modulus - 1)) * 65521 + salt * 7919) % (modulus - 1)
+    return (state * 48271 + 37) % modulus
+end
+
+local function shuffle(seed, cycle)
+    local order = {}
+    for i = 1, frameCount do
+        order[i] = i - 1
+    end
+    local state = initial(seed, cycle, 7)
+    for i = frameCount, 2, -1 do
+        state = (state * 48271 + 37) % modulus
+        local j = 1 + state % i
+        order[i], order[j] = order[j], order[i]
+    end
+    return order
+end
+
+local function samplePlan(seed, step)
+    local cycle = math.floor(step / frameCount)
+    local index = step % frameCount + 1
+    local order = shuffle(seed, cycle)
+    if index <= 2 then
+        -- The first shuffle draw fixes the previous cycle's last frame.
+        local previousFirstDraw = (initial(seed, cycle - 1, 7) * 48271 + 37) % modulus
+        if order[1] == previousFirstDraw % frameCount then
+            order[1], order[2] = order[2], order[1]
+        end
+    end
+    local orientation = initial(seed, step, 47) % 16777213
+    orientation = (orientation * orientation + 1399681) % 16777213
+    orientation = (orientation * orientation + 524287) % 16777213
+    return order[index], orientation % 4
+end
+
+local function aspect(image)
+    return (image.Width * (image.XAspect or 1)) / math.max(1, image.Height * (image.YAspect or 1))
+end
+
+function Process(req)
+    local img = InImage:GetValue(req)
+    if not img or req:IsPreCalc() then
+        OutImage:Set(req, img)
+        return
+    end
+    local function value(id)
+        return InControl[id]:GetValue(req).Value
+    end
+
+    local mix, gain = value("Mix"), value("Gain")
+    local window = img.DataWindow
+    if mix <= 0 or gain <= 0 or window:Width() < 1 or window:Height() < 1 then
+        OutImage:Set(req, img)
+        return
+    end
+
+    local elapsed = req.Time - (self.Comp.GlobalStart or 0)
+    local hold = math.max(1, math.floor(value("HoldFrames") + 0.5))
+    local seed = math.floor(value("Seed") + 0.5)
+    local index, rotation = samplePlan(seed, math.floor(elapsed / hold + 0.000001))
+    local dust = InDust:GetSource(index)
+    if not dust or dust.DataWindow:Width() < 1 or dust.DataWindow:Height() < 1 then
+        print("LightBlack Dust Shuffle: frame " .. index ..
+            " unavailable. Check the Assets folder beside the effect template.")
+        OutImage:Set(req, img)
+        return
+    end
+
+    local out = Image({ IMG_Like = img, IMG_CopyChannelsAux = false })
+    local node = DVIPComputeNode(req, "LightBlackDustKernel", kernelSource,
+        "LightBlackDustParams", parameterBlock)
+    if not node then
+        print("LightBlack Dust Shuffle: could not create the GPU compute node.")
+        OutImage:Set(req, nil)
+        return
+    end
+
+    local p = node:GetParamBlock(parameterBlock)
+    p.width = window:Width()
+    p.height = window:Height()
+    p.originX = window.left
+    p.originY = window.bottom
+    p.frameWidth = img.Width
+    p.frameHeight = img.Height
+    p.textureWidth = dust.DataWindow:Width()
+    p.textureHeight = dust.DataWindow:Height()
+    p.rotation = value("Rotate") >= 0.5 and rotation or 0
+    p.color = value("ColorMode")
+    p.invert = value("Invert")
+
+    local ratio = 1 / math.max(0.0001, aspect(img))
+    local limit = value("Fit") >= 0.5 and math.min or math.max
+    p.fitX = limit(1, ratio)
+    p.fitY = limit(1, 1 / ratio)
+    p.gain = gain
+    p.mix = mix
+    p.floorLevel = value("CleanBase")
+    p.exponent = 2 ^ (-value("Brightness"))
+    local reference = referenceByFrame[index + 1]
+    p.referenceR, p.referenceG, p.referenceB = reference[1], reference[2], reference[3]
+
+    node:SetParamBlock(p)
+    node:AddInput("src", img)
+    node:AddInput("dust", dust)
+    node:AddOutput("dst", out)
+    if not node:RunSession(req) then
+        print("LightBlack Dust Shuffle: GPU processing failed. Check the Fusion console for details.")
+        out = nil
+    end
+    OutImage:Set(req, out)
+end

@@ -1,0 +1,40 @@
+{
+  "categories": [
+    {
+      "key": "weightLightDust",
+      "label": "Light Dust",
+      "description": "Sparse, subtle specks with little else competing for attention.",
+      "frames": [5, 23, 29, 39, 43, 45, 49, 55, 56, 58, 65, 68, 82, 83, 85, 86, 89, 93, 102, 105, 108, 112, 116, 117, 118, 119, 123, 124, 125, 127]
+    },
+    {
+      "key": "weightDust",
+      "label": "Dust",
+      "description": "More pronounced or clustered specks and flecks.",
+      "frames": [2, 3, 6, 19, 22, 25, 26, 27, 44, 53, 59, 60, 66, 76, 98, 113, 121, 122, 126, 129, 130, 131]
+    },
+    {
+      "key": "weightFibers",
+      "label": "Fine Scratches and Fibers",
+      "description": "Thin scratch lines, hair, or curls that stand out from the dust.",
+      "frames": [0, 1, 4, 7, 12, 13, 18, 20, 21, 24, 28, 37, 38, 48, 57, 61, 62, 67, 69, 70, 75, 77, 78, 84, 87, 88, 90, 91, 92, 94, 99, 100, 101, 103, 104, 106, 107, 109, 110, 111, 114, 115, 120, 128]
+    },
+    {
+      "key": "weightLightStains",
+      "label": "Light Stains",
+      "description": "Faint smears or smaller translucent patches.",
+      "frames": [30, 46, 63, 81, 95, 97]
+    },
+    {
+      "key": "weightStrongStains",
+      "label": "Strong Stains",
+      "description": "Dense blotches, prominent prints, and dark ink splatter.",
+      "frames": [47, 54, 64, 79, 80, 96]
+    },
+    {
+      "key": "weightBrushStreaks",
+      "label": "Brush Streaks",
+      "description": "Directional brush marks, from edge slivers to broad swipes.",
+      "frames": [8, 9, 10, 11, 14, 15, 16, 17, 31, 32, 33, 34, 35, 36, 40, 41, 42, 50, 51, 52, 71, 72, 73, 74]
+    }
+  ]
+}
